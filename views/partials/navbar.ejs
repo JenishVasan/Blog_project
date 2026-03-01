@@ -1,0 +1,59 @@
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top mb-4">
+    <div class="container-fluid px-4 px-lg-5">
+        <a class="navbar-brand text-dark d-flex align-items-center" href="/">
+            <i class="bi bi-journal-album text-primary me-2"></i>
+            STORY<span class="text-primary fw-bold">HUB</span>
+        </a>
+
+        <button class="navbar-toggler shadow-none border-0" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <i class="bi bi-list fs-2 text-dark"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link text-secondary hover-text-primary px-3 fw-medium" href="/">Explore</a>
+                </li>
+            </ul>
+
+            <div class="d-flex align-items-center mt-3 mt-lg-0">
+                <% if(locals.user) { %>
+                    <span class="me-3 fw-medium text-secondary d-none d-lg-block">Hello, <%= user.username || 'Writer'
+                            %></span>
+
+                    <a href="/create-post"
+                        class="btn btn-outline-primary rounded-pill px-4 me-3 btn-sm d-flex align-items-center">
+                        <i class="bi bi-pencil-square me-2"></i> Write
+                    </a>
+
+                    <div class="dropdown">
+                        <a href="#" class="d-flex align-items-center text-decoration-none" id="dropdownUser1"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="https://ui-avatars.com/api/?name=<%= user.username || 'User' %>&background=random&color=fff"
+                                alt="User User" class="nav-profile-img">
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-4 mt-3"
+                            aria-labelledby="dropdownUser1">
+                            <li><a class="dropdown-item py-2 text-secondary" href="#"><i class="bi bi-person me-2"></i>
+                                    My Profile</a></li>
+                            <li><a class="dropdown-item py-2 text-secondary" href="#"><i
+                                        class="bi bi-bookmark-heart me-2"></i> Saved Stories</a></li>
+                            <li>
+                                <hr class="dropdown-divider opacity-10">
+                            </li>
+                            <li><a class="dropdown-item py-2 text-danger pb-3" href="/logout"><i
+                                        class="bi bi-box-arrow-right me-2"></i> Sign Out</a></li>
+                        </ul>
+                    </div>
+                    <% } else { %>
+                        <a href="/login"
+                            class="btn btn-link text-dark text-decoration-none fw-medium px-3 me-2 hover-text-primary border-0">Log
+                            In</a>
+                        <a href="/register" class="btn btn-dark rounded-pill px-4 shadow-sm hover-lift">Get Started</a>
+                        <% } %>
+            </div>
+        </div>
+    </div>
+</nav>

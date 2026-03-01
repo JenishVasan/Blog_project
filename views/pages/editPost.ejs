@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story Hub - Editing: <%= post.postTitle %>
+    </title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .editor-container {
+            max-width: 800px;
+            margin: 40px auto;
+        }
+
+        .title-input {
+            font-size: 2.5rem;
+            font-weight: 700;
+            border: none;
+            padding: 0;
+            background: transparent;
+            color: #2d3748;
+            border-radius: 0;
+            box-shadow: none !important;
+        }
+
+        .title-input::placeholder {
+            color: #cbd5e0;
+        }
+
+        .content-area {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            border: none;
+            padding: 0;
+            background: transparent;
+            color: #4a5568;
+            box-shadow: none !important;
+            margin-top: 1.5rem;
+            min-height: 400px;
+        }
+
+        .content-area::placeholder {
+            color: #a0aec0;
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+
+    <%- include('../partials/navbar') %>
+
+        <div class="container-fluid mb-5 animate-fade-in editor-container">
+            <form method="post" action="/update-post">
+                <input type="hidden" name="id" value="<%= post._id %>">
+
+                <div class="d-flex justify-content-between align-items-center mb-5">
+                    <a href="/" class="text-decoration-none text-secondary hover-text-primary px-2 py-1 rounded">
+                        <i class="bi bi-x-lg me-2"></i> Cancel Edit
+                    </a>
+                    <div>
+                        <span class="text-muted small me-3">Editing mode active</span>
+                        <button type="submit" class="btn btn-dark rounded-pill px-4 py-2 shadow-sm hover-lift">
+                            <i class="bi bi-check2-circle me-2"></i> Update Story
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <input type="text" name="postTitle" class="form-control title-input" id="postTitle"
+                        value="<%= post.postTitle %>" placeholder="Catchy title..." required autofocus>
+                </div>
+
+                <div class="mb-4">
+                    <input type="text" name="authorName"
+                        class="form-control border-0 border-bottom border-2 rounded-0 shadow-none px-0 fs-5 pb-2"
+                        id="authorName" value="<%= post.authorName %>" placeholder="By Author Name..." required>
+                </div>
+
+                <div class="mb-4">
+                    <textarea name="content" class="form-control content-area" id="content"
+                        placeholder="Tell your story..." required><%= post.content %></textarea>
+                </div>
+            </form>
+        </div>
+
+        <%- include('../partials/footer') %>
+
+            <!-- Bootstrap Icons -->
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+            <!-- Scripts -->
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+            <script>
+                // Auto-resize textarea
+                const tx = document.getElementsByTagName("textarea");
+                for (let i = 0; i < tx.length; i++) {
+                    tx[i].setAttribute("style", "height:" + (tx[i].scrollHeight) + "px;overflow-y:hidden;");
+                    tx[i].addEventListener("input", OnInput, false);
+                }
+                function OnInput() {
+                    this.style.height = "auto";
+                    this.style.height = (this.scrollHeight) + "px";
+                }
+                // trigger auto-resize initially to fit existing content
+                for (let i = 0; i < tx.length; i++) {
+                    tx[i].dispatchEvent(new Event('input'));
+                }
+            </script>
+            <script src="/js/utility.js"></script>
+</body>
+
+</html>

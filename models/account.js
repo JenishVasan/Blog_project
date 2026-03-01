@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
-const userSchema = mongoose.Schema({
-    fullName: {
+const accountSchema = mongoose.Schema({
+    userName: {
         type: String,
         required: true,
         unique: true
@@ -16,6 +16,6 @@ const userSchema = mongoose.Schema({
         required: true,
     }
 })
-const userModel = mongoose.model('datas', userSchema);
+const accountModel = mongoose.model('accounts', accountSchema);
 
-module.exports = userModel;
+module.exports = accountModel;
